@@ -1,0 +1,21 @@
+row,company,title,rationale
+1,fit,fit,CMO is a primary buyer. Exact headcount is on the lower boundary.
+2,fit,fit,Director of Sales synonym at the upper size boundary.
+3,fit,fit,Expanded spelling of a secondary buyer.
+4,fit,fit,Regional scope retains the sales manager function.
+5,fit,no_fit,Sales operations is a distinct function in this rubric.
+6,fit,no_fit,Assists the buyer without holding buying authority.
+7,fit,no_fit,Director of Marketing is below CMO and is distinct from Director of Sales.
+8,no_fit,skipped,One employee below the minimum.
+9,no_fit,skipped,One employee above the maximum.
+10,no_fit,skipped,Company is outside the specified geography.
+11,no_fit,skipped,Serving the target segment does not make a software vendor a member.
+12,no_fit,skipped,IT consulting does not meet this market research niche.
+13,no_fit,skipped,The explicit technology-budget exclusion applies.
+14,no_fit,skipped,Inbound-only marketing is an explicit disqualifier.
+15,fit,fit,Precise headcount overrides the inconsistent broader bucket.
+16,fit,fit,"Bucket lies entirely in range. SDR growth is a caution, not an exclusion."
+17,no_fit,skipped,Overlapping range alone cannot establish required size.
+18,fit,no_fit,Individual sales contributor does not meet the target roles.
+19,fit,no_fit,Missing title supplies no evidence of a target role.
+20,no_fit,skipped,Missing company geography leaves a hard requirement unverified.
