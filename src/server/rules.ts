@@ -181,6 +181,34 @@ export function companyEvidence(r: Row) {
   }
   if (!data["Company Name"] && get(r, "company"))
     data["Company Name"] = get(r, "company");
+  if (!Object.keys(data).length) return data;
+  // The supplied CSV uses Company Size for exact counts and Employee Count for ranges.
+  const exact = [
+    "Company Size",
+    "Company Employee Count",
+    "Employee Count",
+    "Employees",
+    "Headcount",
+  ]
+    .map((name) => pick(r, [name]))
+    .find((value) => /^\d+$/.test(value));
+  if (exact) {
+    data["Exact company headcount"] = exact;
+    data["Company Size"] = exact;
+    data["Company Employee Count"] = exact;
+  }
+  data["Company location evidence"] =
+    [
+      "Company Country",
+      "Company Location",
+      "Company State",
+      "Company City",
+      "Headquarters",
+      "HQ Location",
+    ]
+      .map((name) => pick(r, [name]))
+      .filter(Boolean)
+      .join(", ") || "Unknown";
   return data;
 }
 export function titleEvidence(r: Row) {

@@ -12,6 +12,7 @@ import {
   validEmail,
   csvCell,
   cleaned,
+  companyEvidence,
 } from "../src/server/rules";
 import { tick } from "../src/server/worker";
 import { importCsv, pdfText } from "../src/server/import";
@@ -80,6 +81,10 @@ for (const address of [
 assert.equal(validEmail("a.b+tag@some.acme.co.uk"), true);
 assert.equal(csvCell("=1+2"), '"\'=1+2"');
 assert.equal(cleaned({ "Full Name": "Dr. Mary Ann" }, "")["Full Name"], "Mary");
+assert.equal(companyEvidence({ "Company Size": "139", "Company Employee Count": "201-500" })["Exact company headcount"], "139");
+assert.equal(companyEvidence({ "Company Size": "139", "Company Employee Count": "201-500" })["Company Employee Count"], "139");
+assert.equal(companyEvidence({ "Company Name": "Example", "Company Country": "", "Country": "Canada" })["Company location evidence"], "Unknown");
+assert.deepEqual(companyEvidence({ "Email": "person@example.com" }), {});
 log(
   "all brief cleaning examples, mailbox exceptions, name and domain edge cases",
 );

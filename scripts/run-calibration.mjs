@@ -14,7 +14,7 @@ await build({
 try {
   const result = spawnSync(
     process.execPath,
-    ["--env-file-if-exists=.env", "dist/calibrate.mjs"],
+    ["--env-file-if-exists=.env", "--env-file-if-exists=.env.local", "dist/calibrate.mjs"],
     { stdio: "inherit" },
   );
   process.exitCode = result.status ?? 1;

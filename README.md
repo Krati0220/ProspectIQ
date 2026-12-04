@@ -11,12 +11,14 @@ npm ci
 cp .env.example .env
 ```
 
-Set `DATABASE_URL` and `LLM_API_KEY` in `.env`. Use a Neon PostgreSQL connection string with its TLS options. The application creates its tables on startup, so the database role needs schema creation privileges. The default chat provider is OpenAI. You can set `LLM_BASE_URL` and `LLM_MODEL` for another provider with a compatible chat completions endpoint and JSON response mode.
+Set `DATABASE_URL` and `LLM_API_KEY` in `.env` or `.env.local`. Use a Neon PostgreSQL connection string with its TLS options. The application creates its tables on startup, so the database role needs schema creation privileges. The default chat provider is OpenAI. You can set `LLM_BASE_URL` and `LLM_MODEL` for another provider with a compatible chat completions endpoint and JSON response mode.
 
 ```sh
 npm run build
 npm start
 ```
+
+The start command loads `.env` and then `.env.local`. Hosting environment variables take precedence. Neon CLI writes its connection variables into `.env.local` when `.env` is absent. Normal queries use pooled `DATABASE_URL`; schema initialization uses `DATABASE_URL_UNPOOLED` when supplied.
 
 Open [localhost:3000](http://localhost:3000). Set `PORT` to change the port. Set `PDFTOTEXT_BIN` if Poppler is outside PATH.
 

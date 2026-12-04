@@ -11,9 +11,21 @@ pool.on("error", (e) =>
 export async function init() {
   if (!process.env.DATABASE_URL)
     throw new Error("Set DATABASE_URL before starting ProspectIQ.");
-  await pool.query(
-    await readFile(new URL("./schema.sql", import.meta.url), "utf8"),
-  );
+  const schema = await readFile(new URL("./schema.sql", import.meta.url), "utf8");
+  if (!process.env.DATABASE_URL_UNPOOLED) {
+    await pool.query(schema);
+    return;
+  }
+  const migration = new pg.Client({
+    connectionString: process.env.DATABASE_URL_UNPOOLED,
+    connectionTimeoutMillis: 12000,
+  });
+  try {
+    await migration.connect();
+    await migration.query(schema);
+  } finally {
+    await migration.end();
+  }
 }
 export async function transaction<T>(work: (db: pg.PoolClient) => Promise<T>) {
   const db = await pool.connect();

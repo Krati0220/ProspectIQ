@@ -9,7 +9,7 @@ export class ModelError extends Error {
     super(message);
   }
 }
-export const modelName = () => process.env.LLM_MODEL || "gpt-4o-mini";
+export const modelName = () => process.env.LLM_MODEL || "gpt-4.1-mini";
 export async function chat(
   system: string,
   data: unknown,
@@ -85,7 +85,7 @@ export async function classify(
 ): Promise<Decision[]> {
   const role =
     stage === "company"
-      ? "Use company-level evidence. A precise employee number is stronger than a bucket when they conflict. An overlapping size range alone does not establish the required size. Use the company location."
+      ? "Evaluate each company independently. When Exact company headcount is supplied, use that number for headcount requirements, overriding any conflicting range in Company Employee Count or Company Size. An overlapping size range alone does not establish the required size. Company location evidence set to Unknown means geography is unverified. If the rubric requires a region, an unverified location is no_fit. Never infer geography from a company name, website suffix or neighboring record."
       : "Judge the role as a whole, including function and seniority. Accept equivalent titles and recognized abbreviations. Do not promote an assistant to the role they support.";
   const system =
     "Classify each record using the approved rubric below. " +
